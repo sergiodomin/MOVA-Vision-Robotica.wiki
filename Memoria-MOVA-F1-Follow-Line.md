@@ -40,19 +40,19 @@ El controlador PD para calcular el giro:
 
 `def calGiro(diff_prev, diff, kpg, kdg, topegiro):`
 
-    `giro = diff*kpg + (diff-diff_prev)*kdg`
+    giro = diff*kpg + (diff-diff_prev)*kdg
 
-    `if (abs(giro) > topegiro):`
+    if (abs(giro) > topegiro):
 
-        `if giro > topegiro:`
+        if giro > topegiro:
 
-            `giro = topegiro`
+            giro = topegiro
 
-        `else:`
+        else:
 
-            `giro = -topegiro`
+            giro = -topegiro
 
-    `return giro`
+    return giro
 
 Por último mostramos un vídeo en el cual se muestra una vuelta completa al circuito con el último método explicado:
 
