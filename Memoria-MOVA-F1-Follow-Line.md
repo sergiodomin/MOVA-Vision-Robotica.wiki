@@ -25,33 +25,21 @@ Para calcular el error que cometíamos, ver en qué punto estábamos y aplicar c
 El controlador PD para calcular la velocidad:
 
 `def calVel(diff_prev, diff, kpv, kdv, minvel):`
-
-    `diff = abs(abs(diff)-320)`
-
-    `vel = diff/kpv + (diff-diff_prev)/kdv`
-
-    `if (vel < minvel):`
-
-        `vel = minvel`
-
-    `return vel`
+    diff = abs(abs(diff)-320)
+    vel = diff/kpv + (diff-diff_prev)/kdv
+    if (vel < minvel):
+        vel = minvel
+    return vel
 
 El controlador PD para calcular el giro:
 
 `def calGiro(diff_prev, diff, kpg, kdg, topegiro):`
-
     giro = diff*kpg + (diff-diff_prev)*kdg
-
     if (abs(giro) > topegiro):
-
         if giro > topegiro:
-
             giro = topegiro
-
         else:
-
             giro = -topegiro
-
     return giro
 
 Por último mostramos un vídeo en el cual se muestra una vuelta completa al circuito con el último método explicado:
