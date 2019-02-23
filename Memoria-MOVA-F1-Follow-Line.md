@@ -46,6 +46,6 @@ El controlador PD para calcular el giro:
 
 Por último mostramos un vídeo en el cual se muestra una vuelta completa al circuito con el último método explicado:
 
-![Vídeo vuelta completa](https://github.com/sergiodomin/MOVA_F1_FollowLine/blob/master/src/F1_v1.gif)
+![Vídeo vuelta completa](https://github.com/sergiodomin/MOVA_F1_FollowLine/blob/master/src/F1_v2.gif)
 
 
