@@ -7,13 +7,13 @@ En esta práctica se pretende realizar un algoritmo que sea capaz de que un coch
 **Detección de la línea roja**
 Para detectar la línea roja sobre el circuito, lo primero que hacemos es pasar al espacio de color HSV, con esto tendremos mayor independencia respecto a la iluminación y podremos detectar mejor el color rojo. Posteriormente aplicamos un filtro de color para quedarnos únicamente con la línea roja del circuito.
 
-``image_HSV = cv2.cvtColor(img, cv2.COLOR_BGR2HSV)``
+`image_HSV = cv2.cvtColor(img, cv2.COLOR_BGR2HSV)`
 
-``value_min_HSV = np.array([0, 235, 60])``
+`value_min_HSV = np.array([0, 235, 60])`
 
-``value_max_HSV = np.array([180, 255, 255])``
+`value_max_HSV = np.array([180, 255, 255])`
 
-``mask = cv2.inRange(image_HSV, value_min_HSV, value_max_HSV)``
+`mask = cv2.inRange(image_HSV, value_min_HSV, value_max_HSV)`
 
 **¿Cómo conducir?**
 
