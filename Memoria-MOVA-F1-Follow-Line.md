@@ -2,7 +2,7 @@
 ***
 **Introducción**
 
-En esta práctica se pretende realizar un algoritmo que sea capaz de que un coche de Fórmula 1 simulado siga una línea dibujada sobre un circuito. Esta línea es de color rojo y está en el centro de la pista. En esta práctica se pondrá en uso técnicas de procesado de imagen para encontrar la línea así como técnicas de controladores PID.![Foto Circuito](https://github.com/sergiodomin/MOVA_F1_FollowLine/blob/master/src/circuito.png)
+En esta práctica se pretende realizar un algoritmo que sea capaz de que un coche de Fórmula 1 simulado siga una línea dibujada sobre un circuito. Esta línea es de color rojo y está en el centro de la pista. En esta práctica se pondrá en uso técnicas de procesado de imagen para encontrar la línea así como técnicas de controladores PID.![Foto Circuito](https://github.com/sergiodomin/MOVA_F1_FollowLine/blob/master/src/Follow_line/circuito.png)
 
 **Detección de la línea roja**
 Para detectar la línea roja sobre el circuito, lo primero que hacemos es pasar al espacio de color HSV, con esto tendremos mayor independencia respecto a la iluminación y podremos detectar mejor el color rojo. Posteriormente aplicamos un filtro de color para quedarnos únicamente con la línea roja del circuito.
@@ -46,6 +46,6 @@ El controlador PD para calcular el giro:
 
 Por último mostramos un vídeo en el cual se muestra una vuelta completa al circuito con el último método explicado:
 
-![Vídeo vuelta completa](https://github.com/sergiodomin/MOVA_F1_FollowLine/blob/master/src/F1_v2.gif)
+![Vídeo vuelta completa](https://github.com/sergiodomin/MOVA_F1_FollowLine/blob/master/src/Follow_line/F1_v2.gif)
 
 
