@@ -20,7 +20,10 @@ Para detectar la línea roja sobre el circuito, lo primero que hacemos es pasar 
 Para calcular el error que cometíamos, ver en qué punto estábamos y aplicar consecuentemente cierta velocidad y giro, hemos realizado diferentes pruebas:
 * En un primer momento, probamos a dividir verticalmente la imagen que ve el coche de Fórmula 1 y contar la cantidad de línea (píxeles) que había en cada lado. Probamos a dividirla en 3 y 5 regiones. Con esto, si había muchos píxeles a la derecha girábamos al a izquierda y viceversa. Por otro lado, si había mayor cantidad de píxeles en el centro que en los laterales considerábamos que estábamos centrados. En este caso, no consideramos controladores PID, simplemente nos guiábamos por unas sentencias 'if's' en función de unos umbrales para cada caso. Con esta opción conseguíamos seguir el circuito y acabarlo pero teníamos varios inconvenientes: El coche no seguía fielmente la línea, pegaba muchos tirones en los cambios de umbrales y por último no estábamos aplicando la teoría vista en clase sobre controladores PID.
 * Posteriormente, probamos a eliminar los 'if's', aplicar un controlador PD y cambiar la forma de analizar el error. En este caso, para ver el error que estábamos cometiendo, buscábamos el primer pixel que aparecía en la parte superior de la imagen, con este punto calculábamos la diferencia que tenía respecto a la parte central de la imagen. Con este error, lo aplicábamos a nuestros controladores PD y conseguimos unos tiempos muy bajos (en torno a 40 segundos por vuelta) pero no era del todo correcto debido a que el coche conducía por el circuito de una forma rápida pero al tener el punto de vista tan alto, en muchos casos, no iba sobre la línea, se adelantaba demasiado a los cambios.
-* Por último, decidimos desarrollar un método mucho más conservador y robusto que siguiera la línea más fielmente a pesar de tener que reducir la velocidad. Para este método, además de buscar el punto más alto, también calculábamos donde se encontraba un punto intermedio de la imagen y un punto en la parte inferior de la imagen. En función del valor de estos tres puntos teníamos diferentes 'situaciones': recta, curva y fuera de línea. Cuando los puntos estaba bastante alineados, estábamos en el caso de recta, en este caso la velocidad era bastante alta pero por el contrario limitábamos mucho la velocidad de giro (si estamos centrados, ¿para qué vamos a girar mucho?). El caso de curva, (hubo una versión intermedia en la que definimos 'curva suave' y 'curva fuerte' pero al final desestimamos esta opción), bajamos bastante la velocidad y aumentamos la cantidad de giro. Por último, para evitar los casos en los que el coche había perdido la línea, añadimos una opción más 'fuera de línea', en este caso lo que intentamos es encontrar la línea lo más rápido posible para así perder el menor tiempo posible.
+* Por último, decidimos desarrollar un método mucho más conservador y robusto que siguiera la línea más fielmente a pesar de tener que reducir la velocidad. Para este método, además de buscar el punto más alto, también calculábamos donde se encontraba un punto intermedio de la imagen y un punto en la parte inferior de la imagen. En función del valor de estos tres puntos teníamos diferentes 'situaciones': recta, curva y fuera de línea. 
+**Para empezar evaluamos si hay suficientes píxeles en la imagen, si no superamos un cierto umbral de píxeles en la imagen decidimos que no estamos viendo la línea, que estamos fuera de linea, en este caso retrocedemos de forma rápida con intención de encontrar otra vez la línea lo antes posible.
+**Cuando los puntos están bastante alineados, dando mayor rango al punto más alto y al punto más bajo y por contra, menos rango de desviación al punto intermedio, decidimos que estamos en 'modo recta' en este caso a nuestro controlador PD de velocidad de pasamos unos valores que permiten llegar a una velocidad más alta y sin embargo al controlador PD que controla el giro le pasamos unos valores para que gire muy poco(si estamos centrados, ¿para qué vamos a girar mucho?). 
+**Si cumplimos el mínimo de píxeles y no cumplimos el 'modo recta', estamos en 'modo curva' (hubo una versión intermedia en la que definimos 'curva suave' y 'curva fuerte' pero al final desestimamos esta opción). En este caso al controlador PD de velocidad le pasamos unos parámetros para que tenga una velocidad más baja que en caso de recta y al controlador PD de giro le pasamos unos parámetros para que su rango de giro sea mayor.
 
 El controlador PD para calcular la velocidad:
 
@@ -30,6 +33,8 @@ El controlador PD para calcular la velocidad:
     diff_prev = abs(abs(diff_prev)-320)
     vel = minvel + diff/kpv + (diff-diff_prev)/kdv
     return vel
+
+En este controlador, le pasamos: la diferencia previa, la diferencia actual, las k's del controlador P y D y por último le pasamos una velocidad mínima para que el controlador no llegue a velocidades muy bajas, limitamos de alguna forma la mínima velocidad que pueda tomar el controlador PD.
 
 El controlador PD para calcular el giro:
 
@@ -42,6 +47,8 @@ El controlador PD para calcular el giro:
         else:
             giro = -topegiro
     return giro
+
+Para el controlador PD de giro, al igual que en el caso anterior, siendo el último parámetro en este caso un rango de giro máximo que le permitimos girar a nuestro coche. Con este tope de giro, somos capaces de girar más rápidamente pero sin llegar a girar demasiado.
 
 Por último mostramos un vídeo en el cual se muestra una vuelta completa al circuito con el último método explicado:
 
