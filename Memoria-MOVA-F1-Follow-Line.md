@@ -31,7 +31,7 @@ Posteriormente, probamos a eliminar los 'if's', aplicar un controlador PD y camb
 ***
 Por último, decidimos desarrollar un método mucho más conservador y robusto que siguiera la línea más fielmente a pesar de tener que reducir la velocidad. Para este método, además de buscar el punto más alto, también calculábamos donde se encontraba un punto intermedio de la imagen y un punto en la parte inferior de la imagen. En función del valor de estos tres puntos teníamos diferentes 'situaciones': fuera de línea, recta y curva 
 1. Para empezar evaluamos si hay suficientes píxeles en la imagen, si no superamos un cierto umbral de píxeles en la imagen decidimos que no estamos viendo la línea, que estamos fuera de linea, en este caso retrocedemos de forma rápida con intención de encontrar otra vez la línea lo antes posible.
-1. Cuando los puntos están bastante alineados, dando mayor rango al punto más alto y al punto más bajo y por contra, menos rango de desviación al punto intermedio, decidimos que estamos en 'modo recta' en este caso a nuestro controlador PD de velocidad de pasamos unos valores que permiten llegar a una velocidad más alta y sin embargo al controlador PD que controla el giro le pasamos unos valores para que gire muy poco(si estamos centrados, ¿para qué vamos a girar mucho?). 
+1. Cuando los puntos están bastante alineados, es decir, están los tres en un rango de 40 píxeles respecto del centro de la imagen, decidimos que estamos en 'modo recta' en este caso a nuestro controlador PD de velocidad de pasamos unos valores que permiten llegar a una velocidad más alta y sin embargo al controlador PD que controla el giro le pasamos unos valores para que gire muy poco(si estamos centrados, ¿para qué vamos a girar mucho?). 
 1. Si cumplimos el mínimo de píxeles y no cumplimos el 'modo recta', estamos en 'modo curva' (hubo una versión intermedia en la que definimos 'curva suave' y 'curva fuerte' pero al final desestimamos esta opción). En este caso al controlador PD de velocidad le pasamos unos parámetros para que tenga una velocidad más baja que en caso de recta y al controlador PD de giro le pasamos unos parámetros para que su rango de giro sea mayor.
 
 **El controlador PD para calcular la velocidad:**
@@ -47,20 +47,18 @@ En este controlador, le pasamos: la diferencia previa, la diferencia actual, las
 
 **El controlador PD para calcular el giro:**
 
-`def calGiro(diff_prev, diff, kpg, kdg, topegiro):`
+`def calGiro(diff_prev, diff, kpg, kdg):`
 
-    giro = diff*kpg + (diff-diff_prev)*kdg
-    if (abs(giro) > topegiro):
-        if giro > topegiro:
-            giro = topegiro
-        else:
-            giro = -topegiro
-    return giro
+    giro_kpg = diff*kpg
+    giro_kdg = (diff-diff_prev)*kdg
+    giro = giro_kpg + giro_kdg
+        
+    return giro, giro_kpg, giro_kdg
 
-Para el controlador PD de giro, al igual que en el caso anterior, siendo el último parámetro en este caso un rango de giro máximo que le permitimos girar a nuestro coche. Con este tope de giro, somos capaces de girar más rápidamente pero sin llegar a girar demasiado.
+Para el controlador PD de giro, al contrario que en el caso anterior, que en el caso anterior, no limitamos el giro para que así pueda corregir mejor el controlador D respecto al P.
 
 Por último mostramos un vídeo en el cual se muestra una vuelta completa al circuito con el último método explicado:
 
-![Vídeo vuelta completa](https://github.com/sergiodomin/MOVA_F1_FollowLine/blob/master/src/Follow_line/F1_v3.gif)
+![Vídeo vuelta completa](https://github.com/sergiodomin/MOVA_F1_FollowLine/blob/master/src/Follow_line/F1_v4.gif)
 
 
